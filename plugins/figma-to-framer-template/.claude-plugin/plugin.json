@@ -1,8 +1,8 @@
 {
   "name": "figma-to-framer-template",
   "displayName": "Figma to Framer Template",
-  "version": "1.4.1",
-  "description": "Build an agent-ready Framer template from a Figma design: audit Figma, create styles and components, assemble pages per breakpoint, compare against Figma, then hand off to framer-agent-template.",
+  "version": "1.4.2",
+  "description": "By Peterdraw Studio. Build an agent-ready Framer template from a Figma design: audit Figma, create styles and components, assemble pages per breakpoint, compare against Figma, then hand off to framer-agent-template.",
   "author": {
     "name": "Peterdraw Studio",
     "url": "https://peterdraw.co"
