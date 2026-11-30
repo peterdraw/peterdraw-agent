@@ -1,0 +1,17 @@
+{
+  "name": "framer-agent-template",
+  "version": "1.2.3",
+  "description": "Convert any Framer template into an official Framer Agent Template: audit foundations, componentize repeated patterns, build a Design System page and a design-system skill, then test.",
+  "author": {
+    "name": "Peterdraw Studio",
+    "url": "https://peterdraw.co"
+  },
+  "homepage": "https://peterdraw.co",
+  "keywords": [
+    "framer",
+    "design-system",
+    "agent-template",
+    "templates"
+  ],
+  "repository": "https://github.com/peterdraw/peterdraw-agent"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "peterdraw-agent",
+  "description": "Peterdraw Studio plugins for building agent-ready Framer templates with Claude Code",
+  "owner": {
+    "name": "Peterdraw Studio",
+    "url": "https://peterdraw.co"
+  },
+  "plugins": [
+    {
+      "name": "figma-to-framer-template",
+      "source": "./plugins/figma-to-framer-template",
+      "description": "Build an agent-ready Framer template from a Figma design: audit Figma, create styles and components, assemble pages per breakpoint, compare against Figma, then hand off to framer-agent-template.",
+      "version": "1.4.0",
+      "category": "design"
+    },
+    {
+      "name": "framer-agent-template",
+      "source": "./plugins/framer-agent-template",
+      "description": "Convert any Framer template into an official Framer Agent Template: audit foundations, componentize repeated patterns, build a Design System page and a design-system skill, then test.",
+      "version": "1.2.3",
+      "category": "design"
+    }
+  ]
+}
