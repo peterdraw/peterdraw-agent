@@ -41,8 +41,19 @@ Start a session and ask in plain words, for example "build the Kaayu site in Fra
 
 ## Update
 
+Turn on auto-update once (recommended): in Claude Code run `/plugin`, open **Marketplaces**, select `peterdraw-agent`, then **Enable auto-update**. New versions then arrive in the background.
+
+Manual update, inside a session:
+
+```
+/plugin marketplace update peterdraw-agent
+```
+
+or in the terminal:
+
 ```bash
-claude plugin marketplace update peterdraw-agent
+claude plugin update figma-to-framer-template@peterdraw-agent
+claude plugin update framer-agent-template@peterdraw-agent
 ```
 
 Then restart Claude Code, or run `/reload-plugins` in a session.
@@ -55,4 +66,4 @@ plugins/<plugin>/.claude-plugin/plugin.json
 plugins/<plugin>/skills/<skill>/SKILL.md
 ```
 
-When a skill changes, bump `version` in both the plugin's `plugin.json` and its entry in `marketplace.json`, then push.
+When a skill changes, bump `version` in that plugin's `plugin.json` (only there, not in `marketplace.json`), then push. Users only receive commits after the version changes.
