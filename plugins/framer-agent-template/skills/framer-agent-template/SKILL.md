@@ -63,6 +63,7 @@ Collect with `exec` (tree.walk, tree.get, getNodesOfTypes), screenshots at every
 - Inner gaps: gap between section heading block and content, card grid gaps, corner radii by element size.
 - **Header pattern.** For multi-page templates, compare the top of every inner page. Classify: split (title left, intro right), centered (title and intro stacked), with media (image, video, illustration), with breadcrumb or eyebrow, hero-like, or none. Record the full anatomy per breakpoint (background, title style and tag, intro style, media, alignment, gaps, paddings) and whether pages share one pattern or several. For single-page templates, do the same for the section heading block (eyebrow or label, title, intro, optional button).
 - CMS: collections, fields, detail pages, which components lists use.
+- Static detail pages: a page that shows one item of a list (for example /works/project-name) but is not bound to a collection. Convert it: create a collection with fields for every item-specific text and image plus the card fields, fill the existing item, set the path to `/{list}/:{collectionId}` (keeping the slug), bind the content with `tree.ref(fieldId, page)`, and leave shared section titles static. Measure breakpoint heights with `tree.screenshot(breakpoint, { collectionItemId })`.
 
 **Then decide, do not ask.** Resolve each question with these rules and write the answer, with its evidence, into the Assumptions log:
 
