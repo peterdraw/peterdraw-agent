@@ -167,11 +167,15 @@ One line per component: when to use it. Button rules as hard rules tied to backg
 ## CMS
 Collections, which component lists bind to them, how to add a detail page.
 
+## Sliders and interactive (if the template has any)
+Which components are sliders (one variant per slide plus a Layout variable), how Slider Control events are wired (On Prev / On Next to Set Variant), how to add a slide (createVariant, wire neighbours, raise Total), which slides are dummy content, hotspot rules (centerAnchor percentages, fixed aspect ratio), sticky columns and hover effects.
+
 ## Keep unchanged
 Spacing rhythm, copy tone, things provided by layout templates (cursor, scroll, navigation).
 ```
 
 Writing rules (each came from a failed test):
+- When a list on Home stops being a collection list (for example replaced by a slider with static cards), update the CMS section so agents do not look for the old binding.
 - Be explicit and absolute. "White button only on dark or photo backgrounds, never on Surface or Surface Subtle" works; "White on the others" produced invisible buttons.
 - Name backgrounds explicitly ("header fill Surface Subtle, never white"). Agents default to white.
 - Give spacing as numbers and say which side. Unspecified, agents add padding on both sides and double the gap.
