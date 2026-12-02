@@ -175,6 +175,7 @@ Spacing rhythm, copy tone, things provided by layout templates (cursor, scroll, 
 ```
 
 Writing rules (each came from a failed test):
+- Never let the skill tell agents to swap a collection list for static cards; dynamic content wins over slider effects. Document code overrides (file, export names, the layer name they depend on) so agents keep them working.
 - When a list on Home stops being a collection list (for example replaced by a slider with static cards), update the CMS section so agents do not look for the old binding.
 - Be explicit and absolute. "White button only on dark or photo backgrounds, never on Surface or Surface Subtle" works; "White on the others" produced invisible buttons.
 - Name backgrounds explicitly ("header fill Surface Subtle, never white"). Agents default to white.
