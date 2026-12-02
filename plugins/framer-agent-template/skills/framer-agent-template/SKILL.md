@@ -86,6 +86,21 @@ Send the user one short progress message (not a question): template type, detect
 - Standardize inconsistencies as decided in step 2.
 - Screenshot several pages before and after; nothing visual should change except the standardizations you logged.
 
+### 3b. Site settings, SEO and accessibility
+Every template ships with its site settings, SEO and accessibility done. Set what the API allows through `exec`; for settings the API does not expose, give the designer the exact value to enter in the report. Never publish to check anything.
+
+- **Site title**: take it from the template name (the project title, or the name the user gives), cleaned of words like "Copy", "Remix", "v2" or dates. Format: "{Template name} | {short descriptor}" (for example "Kaayu | Furniture Studio Template"), under 60 characters. Set it on `tree.root` with `metadata.title`. Give the home page the same title, and each other page "{Page name} | {Template name}" through its own `metadata.title`.
+- **Meta description**: at least 2 sentences (about 140 to 160 characters total) that describe what the template is for and who it suits, using words from the template itself (category, main sections, tone). Example: "Kaayu is a calm furniture studio template for makers and interior brands. Showcase collections, projects and services with a warm, minimal layout." Set it on `tree.root` with `metadata.description`, and write a page-specific description of at least 2 sentences for every page.
+- **Domain (Framer subdomain)**: use the template name in lowercase with hyphens: `{template-name}.framer.website`. Check whether it is free by opening `https://{template-name}.framer.website` with WebFetch: a live site or a redirect means it is taken; a Framer "not found" page or no response means it is likely free. If it is taken, use `{template-name}-{category}` (for example `kaayu-furniture`); if that is taken too, try `{template-name}-{category}-template`. Domains cannot be set through the API: put the chosen value, and the check result, in the report for the designer to set under Site Settings > Domains.
+- **Language**: detect the language of the template copy (most body text) and record it, for example "English". The API does not expose it: the report tells the designer to set Site Settings > General > Language to that value. If copy mixes languages, use the language of the headings and log it.
+- **Accessibility tags on every element**:
+  - Semantic `htmlTag` on structural frames: `header` for the page header or hero, `nav` for navigation, `section` for every section, `footer` for the footer, `article` for cards that stand alone (articles, projects, products, reviews), `ul` for lists of repeated items, `form` for forms. Set it on the primary breakpoint and inside components.
+  - `ariaLabel` on every interactive element without readable text: icon-only buttons and links (menu, close, arrows, social icons, cart, search), slider controls, and links whose text is generic ("Read more", "View all") so the label says where they go ("View all projects").
+  - `ariaHidden: true` on purely decorative elements (dividers, background shapes, decorative icons next to text that already says the same).
+  - Heading tags follow the hierarchy (one h1 per page, no skipped levels); text styles already carry the tags.
+- **Alt text**: every image gets alt text that describes what the photo shows (subject, materials, setting, mood), never a file name, "image" or "photo of". Use 5 to 12 words on cards and thumbnails. Photos on detail pages (project, product, article, service detail, CMS detail templates and their gallery images) get a full descriptive sentence of 12 to 25 words, for example "Japandi living room with a low oak sofa, linen cushions and a paper lantern in soft afternoon light". Look at each image (screenshot or view_image) before writing. Logos: "{Company} logo". Decorative images: empty alt and `ariaHidden: true`, logged. Image frames use `altText`; image controls use `{ src, alt }`; CMS image fields get alt per item.
+- **Self-check**: walk every page and component and list nodes still missing `htmlTag` on sections, `ariaLabel` on icon-only links or buttons, or alt text on images; fix every hit. Confirm `metadata.title` and `metadata.description` are set on the root and every page.
+
 ### 4. Componentize the repeated patterns
 Agents misread long prose descriptions of a layout, but insert a component correctly. This is the biggest quality win.
 
@@ -192,7 +207,7 @@ Checklist:
 - [ ] Copy tone matches
 
 ### 8. Report
-Send the designer: the Assumptions log (each decision, its evidence, and how to change it if they disagree), what changed in the file (short list), the test log (failure, cause, fix), screenshots of the final test pages, and the remaining steps that are theirs: final visual review, walkthrough video, submission. Check Framer's current Agent Template submission requirements with a web search before listing what the video and listing need.
+Send the designer: the site settings result (title, description, chosen domain with its availability check, language, and the manual Domains and General > Language values), the Assumptions log (each decision, its evidence, and how to change it if they disagree), what changed in the file (short list), the test log (failure, cause, fix), screenshots of the final test pages, and the remaining steps that are theirs: final visual review, walkthrough video, submission. Check Framer's current Agent Template submission requirements with a web search before listing what the video and listing need.
 
 ## Worked example (Peterdraw VitaBoost)
 Multi-page wellness shop template, Framer project nW8xSEbqrFmry2ZRWWuj; open it to see the finished result. Findings and decisions, as an illustration of the level of detail to reach, not as defaults:
