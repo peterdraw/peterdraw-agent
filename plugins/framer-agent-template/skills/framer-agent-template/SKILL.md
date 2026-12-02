@@ -98,6 +98,7 @@ Agents misread long prose descriptions of a layout, but insert a component corre
   - `space-between` ignores `gap` (the API rejects a gap with it). Breakpoint variants that need a gap must set distribution start explicitly.
   - Clear max/min width on Tablet and Phone variants that should fill.
 - Stress test before rollout: long and short titles, long intro, missing optional media, every breakpoint.
+- Section heading or header components that sit on section backgrounds get `fill: null` on every variant. A new component variant defaults to #FFFFFF, and an instance's fill cannot be overridden, so agents end up rebuilding the block by hand.
 - Roll out: on every page that uses the pattern, insert an instance where the old frame was (same index, width 1fr), fill controls with that page's original content, set `$control__variant` on each breakpoint replica (Large usually keeps Desktop), remove the old frame. Screenshot every page at every breakpoint and compare with before.
 
 **Other patterns**: componentize any other block repeated on two or more pages (CTA band, pricing card, feature card, logo row), with the same stress test and rollout.
@@ -109,6 +110,7 @@ One design page; root frame height auto and overflow visible; all text left-alig
 - Typography: one row per text style with name, tag, size and when to use it.
 - Spacing: a short diagram or note of the section spacing pattern and container rules.
 - Components: grouped by purpose (Headers first, Buttons, Labels, Cards, Social proof, People, Forms, Navigation, others). Each group has an Info block (name plus one-line usage rule) and live instances. Wide components get width 1fr.
+- Show every component with each of its variants (Framer's Agent Template checklist requires it). Variants triggered by hover or press cannot be selected on an instance (`$control__variant` rejects them); skip those. Stack wide Desktop / Tablet / Phone variants vertically so the Desktop one keeps full width.
 - Example section: a real section assembled from the parts.
 Screenshot the page and fix cropping or alignment.
 
@@ -158,6 +160,10 @@ Writing rules (each came from a failed test):
 - Name the exact text style for each slot. Agents follow style names and tags literally.
 - Prefer "insert component X" over describing anatomy in prose.
 - Keep it under roughly 1,500 words; link to the Design System page for the rest.
+- Tell agents to duplicate sections within the same page, or duplicate the whole canonical page first. A section copied to another page loses its Tablet and Phone overrides.
+- Point each common request at a model that matches its structure (a grid of reviews is not a one-item slider). If a frequently requested item has no component (testimonial card, policy card), create one before testing.
+- If pages use a layout template, say how to set the fixed breakpoint heights (rendered content height per breakpoint).
+- Say which card components carry text on photos and what photos they need.
 
 ### 7. Test
 - Test in a remixed copy when one exists (a copy does not pick up later fixes; re-remix after every fix round). If you cannot create a copy and none was given, test directly in the original on a new page named "Agent Test" (and a test section on a duplicated page), then delete those test pages after logging the results.

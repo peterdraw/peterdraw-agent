@@ -25,6 +25,7 @@ These come from failed test runs. Check every one before reporting done:
 5. **Images keep their proportions.** Every image frame with flexible width uses `aspectRatio` from its Figma size (width / height). Never combine a flexible width with a fixed height on a photo; that stretches or crops portraits.
 6. **Every section has a Container.** Structure is Section (full width, background, top and bottom padding only) > Container (`width: "1fr"`, `maxWidth: "1440px"`, side padding 64 / 32 / 16 on Desktop / Tablet / Phone, holds the layout direction, gap and alignment) > content. Full-bleed sections (background image, video, banner) keep the media edge to edge on the section or banner frame, but their content (cards, text, tabs, hotspots) sits inside a Container. Navbar, footer and section components (page header, CTA, form) follow the same rule inside the component. Desktop breakpoint is 1200px; the 1440px max width is what keeps content consistent on wide screens.
 7. **Figma is the source of truth.** Layout, spacing, sizes, styles and details must match Figma, not approximate it: icon style (filled vs outline: use the Figma SVG when the icon set has no filled version), image sizes, which element is bottom-aligned (a price row at the bottom of a card, a button at the bottom of a column), top padding of the footer, gaps between groups. When a column must align its last child with the bottom of a neighbor (Figma `self-stretch` + `justify-between`), give the column the neighbor's height on Desktop with `stackDistribution: "space-between"` and reset it to `auto` / `start` on stacked breakpoints. Log any difference you cannot reproduce.
+8. **The build is not done until the hand-off is done.** Step 7 is mandatory, not optional. Never send the report, and never say the template is finished, while the project has no Design System design page and no tested `design-system` SkillNode. If you run out of context, the hand-off is the first thing you continue with.
 
 Never invent Framer API calls. Follow the instructions `open_project` returns. At the start, load Framer's own project skills with `api.skills.load` in one program: `style`, `breakpoint`, `component`, `project-organization`, plus `cms` when the design has CMS content. They describe the exact APIs for styles, breakpoint overrides, components and folders, and agree with the rules above.
 
@@ -146,15 +147,22 @@ Run one read-only program per page and fix every hit before continuing:
 - Image frames with flexible width and fixed height and no `aspectRatio`: set the ratio.
 - Component primary variants with an unintended `#FFFFFF` fill: set `fill: null`.
 - Inner pages missing Tablet or Phone breakpoints: create them before overrides.
+- Section heading blocks (eyebrow + title + subtitle) repeated across sections: make a Section Heading component (Left and Center variants, Eyebrow, Title, Subtitle and Show Subtitle controls) so agents can insert it in new sections.
+- Before the report (rerun after step 7): a `DesignPageNode` named "Design System" exists and is filed in Design pages, and a `SkillNode` named `design-system` with trigger on-demand exists, its framer:// links resolve without warnings, and the agent test in step 7 passed. If any is missing, go back to step 7.
 
 ## 6. Visual check against Figma
 For every page and breakpoint, screenshot the Framer page section by section and compare with the Figma screenshot of the same section. Check: overall layout, section spacing (no doubled or missing gaps), alignment, type sizes and styles (including the Mobile sizes from text style breakpoints), colors, image sharpness and crops, logos as separate images, alt text present on every image, component variants, nothing overflowing or clipped. Fix differences and re-check until each section matches closely. Accept only differences caused by logged assumptions (missing fonts, missing assets, derived breakpoints).
 
-## 7. Hand off to framer-agent-template
-Continue with the `framer-agent-template` workflow on the same Framer project (load that skill if available; otherwise follow these steps): audit (most checks should already pass), build the Design System design page, write the `design-system` SkillNode, and run the agent tests. Reuse the Assumptions log from this build rather than re-deciding. Keep the style names, groups and breakpoints that came from Figma; do not rename them to generic role names during that workflow. In the design-system skill, describe each style's role next to its Figma name (for example "H1 (Text Style > Heading): page title").
+## 7. Hand off to framer-agent-template (mandatory)
+This step is part of the build. Do not skip it, do not ask whether to do it, and do not report before it is done. Continue with the `framer-agent-template` workflow on the same Framer project (load that skill if available; otherwise follow these steps): audit (most checks should already pass), build the Design System design page, write the `design-system` SkillNode, and run the agent tests. Reuse the Assumptions log from this build rather than re-deciding. Keep the style names, groups and breakpoints that came from Figma; do not rename them to generic role names during that workflow. In the design-system skill, describe each style's role next to its Figma name (for example "H1 (Text Style > Heading): page title").
+Done means all of these exist in the project:
+- Design System design page: header, Colors, Typography, Spacing, Components grouped by purpose with live instances, Example section; screenshotted and checked.
+- `design-system` SkillNode (on-demand) with framer:// links to every style, component, layout template and canonical page, plus the measured section padding, Container and button-to-background rules.
+- Agent test: at least one new page and one new section built by a separate agent session that only reads the project and the skill, checked at every breakpoint, failures fixed in the skill or components, test pages deleted afterwards.
 
 ## 8. Report
-Send the designer:
+Only after step 7 is done. Send the designer:
+- Confirmation that the Design System page and `design-system` skill exist, plus the agent test log (prompt, failure, cause, fix).
 - Figma readiness score and what to improve in future Figma files.
 - Assumptions log (decision, evidence, how to change it).
 - What was built: styles, components, pages, layout templates, CMS.
