@@ -210,4 +210,6 @@ These signatures tripped earlier runs:
 - `tree.replaceText(id, searchText, replacementText)`; use `tree.getInnerText(id)` to get the current text.
 - `tree.remove(id)`, `tree.screenshot(id)`, `tree.walk(rootId, fn)`; `tree.createComponentFromFrame` exists for componentizing.
 - A thrown error rolls back the whole program; keep programs small and verify with screenshots.
+- `tree.move(id, parent, index)` within the same parent: moving a node downward lands one slot later than the index you read before the move. Read the children again after moving and correct.
+- Page breakpoints on a layout template have fixed heights, and `tree.getRect` returns a 200x200 placeholder for pages not rendered. `tree.screenshot` of a breakpoint renders its full content, so the image height is the height to set.
 - Linter warnings about negative sibling spacing on unrendered pages are usually noise; variant-mismatch warnings on your own instances are real.
