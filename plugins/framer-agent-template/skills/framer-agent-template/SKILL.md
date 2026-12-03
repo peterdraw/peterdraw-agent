@@ -63,6 +63,8 @@ Collect with `exec` (tree.walk, tree.get, getNodesOfTypes), screenshots at every
 - Inner gaps: gap between section heading block and content, card grid gaps, corner radii by element size.
 - **Header pattern.** For multi-page templates, compare the top of every inner page. Classify: split (title left, intro right), centered (title and intro stacked), with media (image, video, illustration), with breadcrumb or eyebrow, hero-like, or none. Record the full anatomy per breakpoint (background, title style and tag, intro style, media, alignment, gaps, paddings) and whether pages share one pattern or several. For single-page templates, do the same for the section heading block (eyebrow or label, title, intro, optional button).
 - CMS: collections, fields, detail pages, which components lists use.
+- Static detail pages: a page that shows one item of a list (for example /works/project-name) but is not bound to a collection. Convert it: create a collection with fields for every item-specific text and image plus the card fields, fill the existing item, set the path to `/{list}/:{collectionId}` (keeping the slug), bind the content with `tree.ref(fieldId, page)`, and leave shared section titles static. Measure breakpoint heights with `tree.screenshot(breakpoint, { collectionItemId })`.
+- Single-item sliders and lists: Sliders, tabs and lists that Figma shows with only one real item (for example a testimonial slider with five progress bars, or one detail page among several cards) get dummy items so the CMS and the slider actually work: create the real item from Figma plus dummy items up to the count the design implies (slide indicators, tabs or cards; otherwise 3 to 5), written in the template's tone and reusing the template's own images. Bind the list to the collection, list the dummy items in the report so the designer can keep or replace them, and keep date-like fields as plain text when the design shows a formatted date.
 
 **Then decide, do not ask.** Resolve each question with these rules and write the answer, with its evidence, into the Assumptions log:
 
@@ -86,6 +88,22 @@ Send the user one short progress message (not a question): template type, detect
 - Standardize inconsistencies as decided in step 2.
 - Screenshot several pages before and after; nothing visual should change except the standardizations you logged.
 
+### 3b. Site settings, SEO and accessibility
+Every template ships with its site settings, SEO and accessibility done. Set what the API allows through `exec`; for settings the API does not expose, give the designer the exact value to enter in the report. Never publish to check anything.
+
+- **Site title**: take it from the template name (the project title, or the name the user gives), cleaned of words like "Copy", "Remix", "v2" or dates. Format: "{Template name} | {short descriptor}" (for example "Kaayu | Furniture Studio Template"), under 60 characters. Set it on `tree.root` with `metadata.title`. Give the home page the same title, and each other page "{Page name} | {Template name}" through its own `metadata.title`.
+- **Meta description**: at least 2 sentences (about 140 to 160 characters total) that describe what the template is for and who it suits, using words from the template itself (category, main sections, tone). Example: "Kaayu is a calm furniture studio template for makers and interior brands. Showcase collections, projects and services with a warm, minimal layout." Set it on `tree.root` with `metadata.description`, and write a page-specific description of at least 2 sentences for every page.
+- **Domain (Framer subdomain)**: use the template name in lowercase with hyphens: `{template-name}.framer.website`. Check whether it is free with `api.screenshot("https://{template-name}.framer.website")` (WebFetch often fails on these): a live site means it is taken; Framer's "Site not found" page means no published site uses it, which is likely but not certainly free. If it is taken, use `{template-name}-{category}` (for example `kaayu-furniture`); if that is taken too, try `{template-name}-{category}-template`. Domains cannot be set through the API: put the chosen value, and the check result, in the report for the designer to set under Site Settings > Domains.
+- **Language**: detect the language of the template copy (most body text) and record it, for example "English". The API does not expose it: the report tells the designer to set Site Settings > General > Language to that value. If copy mixes languages, use the language of the headings and log it.
+- **Accessibility tags on every element**:
+  - Semantic `htmlTag` on structural frames: `header` for the page header or hero, `nav` for navigation, `section` for every section, `footer` for the footer, `article` for cards that stand alone (articles, projects, products, reviews), `ul` for lists of repeated items, `form` for forms. Set it on the primary breakpoint and inside components.
+  - `ariaLabel` on every interactive element without readable text: icon-only buttons and links (menu, close, arrows, social icons, cart, search), slider controls, and links whose text is generic ("Read more", "View all") so the label says where they go ("View all projects").
+  - Logos and other links whose content is an image fill take `altText` (for example "{Brand} logo, back to home"), not `ariaLabel`: Framer ignores `ariaLabel` when the node has image alt text.
+  - `ariaHidden: true` on purely decorative elements (dividers, background shapes, decorative icons next to text that already says the same).
+  - Heading tags follow the hierarchy (one h1 per page, no skipped levels); text styles already carry the tags.
+- **Alt text**: every image gets alt text that describes what the photo shows (subject, materials, setting, mood), never a file name, "image" or "photo of". Use 5 to 12 words on cards and thumbnails. Photos on detail pages (project, product, article, service detail, CMS detail templates and their gallery images) get a full descriptive sentence of 12 to 25 words, for example "Japandi living room with a low oak sofa, linen cushions and a paper lantern in soft afternoon light". Look at each image (screenshot or view_image) before writing. Logos: "{Company} logo". Decorative images: empty alt and `ariaHidden: true`, logged. Image frames use `altText`; image controls use `{ src, alt }`; CMS image fields get alt per item.
+- **Self-check**: walk every page and component and list nodes still missing `htmlTag` on sections, `ariaLabel` on icon-only links or buttons, or alt text on images; fix every hit. Confirm `metadata.title` and `metadata.description` are set on the root and every page.
+
 ### 4. Componentize the repeated patterns
 Agents misread long prose descriptions of a layout, but insert a component correctly. This is the biggest quality win.
 
@@ -98,6 +116,7 @@ Agents misread long prose descriptions of a layout, but insert a component corre
   - `space-between` ignores `gap` (the API rejects a gap with it). Breakpoint variants that need a gap must set distribution start explicitly.
   - Clear max/min width on Tablet and Phone variants that should fill.
 - Stress test before rollout: long and short titles, long intro, missing optional media, every breakpoint.
+- Section heading or header components that sit on section backgrounds get `fill: null` on every variant. A new component variant defaults to #FFFFFF, and an instance's fill cannot be overridden, so agents end up rebuilding the block by hand.
 - Roll out: on every page that uses the pattern, insert an instance where the old frame was (same index, width 1fr), fill controls with that page's original content, set `$control__variant` on each breakpoint replica (Large usually keeps Desktop), remove the old frame. Screenshot every page at every breakpoint and compare with before.
 
 **Other patterns**: componentize any other block repeated on two or more pages (CTA band, pricing card, feature card, logo row), with the same stress test and rollout.
@@ -109,6 +128,7 @@ One design page; root frame height auto and overflow visible; all text left-alig
 - Typography: one row per text style with name, tag, size and when to use it.
 - Spacing: a short diagram or note of the section spacing pattern and container rules.
 - Components: grouped by purpose (Headers first, Buttons, Labels, Cards, Social proof, People, Forms, Navigation, others). Each group has an Info block (name plus one-line usage rule) and live instances. Wide components get width 1fr.
+- Show every component with each of its variants (Framer's Agent Template checklist requires it). Variants triggered by hover or press cannot be selected on an instance (`$control__variant` rejects them); skip those. Stack wide Desktop / Tablet / Phone variants vertically so the Desktop one keeps full width.
 - Example section: a real section assembled from the parts.
 Screenshot the page and fix cropping or alignment.
 
@@ -147,17 +167,26 @@ One line per component: when to use it. Button rules as hard rules tied to backg
 ## CMS
 Collections, which component lists bind to them, how to add a detail page.
 
+## Sliders and interactive (if the template has any)
+Which components are sliders (one variant per slide plus a Layout variable), how Slider Control events are wired (On Prev / On Next to Set Variant), how to add a slide (createVariant, wire neighbours, raise Total), which slides are dummy content, hotspot rules (centerAnchor percentages, fixed aspect ratio), sticky columns and hover effects.
+
 ## Keep unchanged
 Spacing rhythm, copy tone, things provided by layout templates (cursor, scroll, navigation).
 ```
 
 Writing rules (each came from a failed test):
+- Never let the skill tell agents to swap a collection list for static cards; dynamic content wins over slider effects. Document code overrides (file, export names, the layer name they depend on) so agents keep them working.
+- When a list on Home stops being a collection list (for example replaced by a slider with static cards), update the CMS section so agents do not look for the old binding.
 - Be explicit and absolute. "White button only on dark or photo backgrounds, never on Surface or Surface Subtle" works; "White on the others" produced invisible buttons.
 - Name backgrounds explicitly ("header fill Surface Subtle, never white"). Agents default to white.
 - Give spacing as numbers and say which side. Unspecified, agents add padding on both sides and double the gap.
 - Name the exact text style for each slot. Agents follow style names and tags literally.
 - Prefer "insert component X" over describing anatomy in prose.
 - Keep it under roughly 1,500 words; link to the Design System page for the rest.
+- Tell agents to duplicate sections within the same page, or duplicate the whole canonical page first. A section copied to another page loses its Tablet and Phone overrides.
+- Point each common request at a model that matches its structure (a grid of reviews is not a one-item slider). If a frequently requested item has no component (testimonial card, policy card), create one before testing.
+- If pages use a layout template, say how to set the fixed breakpoint heights (rendered content height per breakpoint).
+- Say which card components carry text on photos and what photos they need.
 
 ### 7. Test
 - Test in a remixed copy when one exists (a copy does not pick up later fixes; re-remix after every fix round). If you cannot create a copy and none was given, test directly in the original on a new page named "Agent Test" (and a test section on a duplicated page), then delete those test pages after logging the results.
@@ -186,7 +215,7 @@ Checklist:
 - [ ] Copy tone matches
 
 ### 8. Report
-Send the designer: the Assumptions log (each decision, its evidence, and how to change it if they disagree), what changed in the file (short list), the test log (failure, cause, fix), screenshots of the final test pages, and the remaining steps that are theirs: final visual review, walkthrough video, submission. Check Framer's current Agent Template submission requirements with a web search before listing what the video and listing need.
+Send the designer: the site settings result (title, description, chosen domain with its availability check, language, and the manual Domains and General > Language values), the Assumptions log (each decision, its evidence, and how to change it if they disagree), what changed in the file (short list), the test log (failure, cause, fix), screenshots of the final test pages, and the remaining steps that are theirs: final visual review, walkthrough video, submission. Check Framer's current Agent Template submission requirements with a web search before listing what the video and listing need.
 
 ## Worked example (Peterdraw VitaBoost)
 Multi-page wellness shop template, Framer project nW8xSEbqrFmry2ZRWWuj; open it to see the finished result. Findings and decisions, as an illustration of the level of detail to reach, not as defaults:
@@ -204,4 +233,6 @@ These signatures tripped earlier runs:
 - `tree.replaceText(id, searchText, replacementText)`; use `tree.getInnerText(id)` to get the current text.
 - `tree.remove(id)`, `tree.screenshot(id)`, `tree.walk(rootId, fn)`; `tree.createComponentFromFrame` exists for componentizing.
 - A thrown error rolls back the whole program; keep programs small and verify with screenshots.
+- `tree.move(id, parent, index)` within the same parent: moving a node downward lands one slot later than the index you read before the move. Read the children again after moving and correct.
+- Page breakpoints on a layout template have fixed heights, and `tree.getRect` returns a 200x200 placeholder for pages not rendered. `tree.screenshot` of a breakpoint renders its full content, so the image height is the height to set.
 - Linter warnings about negative sibling spacing on unrendered pages are usually noise; variant-mismatch warnings on your own instances are real.

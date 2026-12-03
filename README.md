@@ -4,7 +4,7 @@ Plugins by Peterdraw Studio for building agent-ready Framer templates with Claud
 
 | Plugin | What it does |
 | --- | --- |
-| `figma-to-framer-template` | Builds a Framer template from a Figma design: audit Figma, create styles and components, assemble pages per breakpoint (with section containers), compare against Figma, then hand off. |
+| `figma-to-framer-template` | Two skills. `figma-to-framer-template` builds a full Framer template from a Figma design (styles, components, pages per breakpoint, then hand off). `figma-to-framer-component` builds a standalone interactive component from a Figma frame and its annotations (dummy slides in Figma, responsive variants, controls, demo page). |
 | `framer-agent-template` | Turns an existing Framer template into an official Framer Agent Template: audit, componentize, build the Design System page and the design-system skill, then test. |
 
 ## Requirements
@@ -32,10 +32,11 @@ Or inside a Claude Code session:
 
 ## Use
 
-Start a session and ask in plain words, for example "build the Kaayu site in Framer from this Figma file: <link>". You can also call a skill directly:
+Start a session and ask in plain words, for example "build the Kaayu site in Framer from this Figma file: <link>", or "build this showcase component in Framer, the animation notes are in the Figma frame: <link>". You can also call a skill directly:
 
 ```
 /figma-to-framer-template:figma-to-framer-template
+/figma-to-framer-template:figma-to-framer-component
 /framer-agent-template:framer-agent-template
 ```
 
