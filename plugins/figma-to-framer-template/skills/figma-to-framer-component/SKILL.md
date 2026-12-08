@@ -29,6 +29,7 @@ These come from earlier builds. Check every one before reporting done:
 7. **Responsive by variant set.** Build a Desktop set first (Desktop 1..N), then Tablet and Phone sets (Tablet 1..N, Phone 1..N) as variants of the matching Desktop slide with layout overrides. Navigation inside a set stays inside that set (Phone 2 goes to Phone 3, never to Desktop 3). The root fills its parent (`width: "1fr"`, `maxWidth` from Figma, `height: "auto"`); never a fixed page width on the instance.
 8. **Navigation must close the loop.** Prev on slide 1 goes to slide N and Next on slide N goes to slide 1, in every set. Progress bars, dots and active titles must match the slide on every variant.
 9. **Accessible controls.** Prev / Next and tabs are frames with `cursor: "pointer"`, `ariaLabel` ("Previous material", "Next material") and a role of button; decorative images have short alt text, content images descriptive alt text.
+10. **The component must stand alone.** Build it in its own project, never by pasting from a template project. If anything was copied or inserted from another project, convert every external instance with `tree.makeExternalComponentLocal(node, { replaceAll: true })`, then remove leftover `ExternalModuleNode`s from that project and their `VirtualReferenceNode`s in the Assets folders (`tree.remove`). Check with `api.components.list().external` and a walk for instances whose `component` is external: only Framer's own icon sets may remain. Color and text styles used by the component must be local to the project.
 
 ## Workflow
 
